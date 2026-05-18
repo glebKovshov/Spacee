@@ -1,0 +1,110 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "vs2022",
+      "displayName": "Visual Studio 2022 x64",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/vs2022"
+    },
+    {
+      "name": "vs2026",
+      "displayName": "Visual Studio 2026 x64",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/vs2026"
+    },
+    {
+      "name": "vs2026-qt",
+      "displayName": "Visual Studio 2026 x64 with Qt",
+      "inherits": "vs2026",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "$env{QTDIR}"
+      }
+    },
+    {
+      "name": "vs2026-local-qt",
+      "displayName": "Visual Studio 2026 x64 with local Qt",
+      "inherits": "vs2026",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "${sourceDir}/qt/5.9.9/msvc_64"
+      }
+    },
+    {
+      "name": "ninja",
+      "displayName": "Ninja",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/ninja"
+    },
+    {
+      "name": "mingw",
+      "displayName": "MinGW Makefiles",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/build/mingw"
+    },
+    {
+      "name": "macos-local-qt",
+      "displayName": "macOS with local Qt",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/macos",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "${sourceDir}/qt/5.9.9/clang_64",
+        "CMAKE_OSX_ARCHITECTURES": "x86_64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "10.12"
+      }
+    },
+    {
+      "name": "linux-local-qt",
+      "displayName": "Linux with local Qt",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/linux",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "${sourceDir}/qt/5.9.9/gcc_64"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "vs2022-debug",
+      "configurePreset": "vs2022",
+      "configuration": "Debug"
+    },
+    {
+      "name": "vs2026-debug",
+      "configurePreset": "vs2026",
+      "configuration": "Debug"
+    },
+    {
+      "name": "vs2026-qt-debug",
+      "configurePreset": "vs2026-qt",
+      "configuration": "Debug"
+    },
+    {
+      "name": "vs2026-local-qt-debug",
+      "configurePreset": "vs2026-local-qt",
+      "configuration": "Debug"
+    },
+    {
+      "name": "ninja-debug",
+      "configurePreset": "ninja"
+    },
+    {
+      "name": "mingw-debug",
+      "configurePreset": "mingw"
+    },
+    {
+      "name": "macos-local-qt-debug",
+      "configurePreset": "macos-local-qt"
+    },
+    {
+      "name": "linux-local-qt-debug",
+      "configurePreset": "linux-local-qt"
+    }
+  ]
+}
